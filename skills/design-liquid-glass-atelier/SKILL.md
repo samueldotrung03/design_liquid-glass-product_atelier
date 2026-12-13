@@ -1,6 +1,6 @@
 ---
 name: "design-liquid-glass-atelier"
-description: "Design or restyle an app (feature-first) or a landing page in Samuel's liquid glass style: calm cinematic daylight scenes under glass, lapis accent, sepia Da Vinci sketches, checked against the design rules after each milestone."
+description: "Design or restyle an app (BearPlans layout and motion) or a landing page (SamWEB transitions) in Samuel's liquid glass style: calm cinematic daylight scenes under glass, lapis accent, sepia Da Vinci sketches, checked against the design rules after each milestone."
 ---
 
 # Liquid Glass Atelier
@@ -41,6 +41,15 @@ An app is something a person uses, not something that sells itself. Never give a
 5. **Make it work.** Tabs switch, buttons do something, forms check their values, settings persist in local state. A prototype that only looks right is not finished.
 6. **Glass on the interface.** Navigation bar, toolbars, controls, sheets, popovers and the occasional focal card are glass. Content areas (lists, text, data) sit on plain or lightly tinted surfaces for reading. The living scene stays quiet in the background: dimmer, slower, and never competing with content.
 7. **Density fits use.** App screens are denser than a landing page: no giant headlines, no long scroll of sections. Things a person uses often sit within thumb reach on a phone.
+
+### App reference · BearPlans Atelier (5180)
+
+Use these proportions for a planner or similar desktop tool. Adapt them to the job in step 1.
+
+- **Plan.** Keep the app name left, glass tabs centered and settings right. Give the date more weight than the breadcrumb. Within 1080 px, pair a flexible task list with a 320 px progress card across a 16 px gap. Below 900 px stack the compact summary above the list. At 390 px use 16 px gutters and keep the first task within reach.
+- **Reading surfaces.** Group rows on warm paper with fine ink dividers. Use ink #1B1A17 and secondary ink #55524B. Let faint sepia geometry peek out beyond the right edge of the summary. If space runs out, crop the drawing before shrinking text. In repeated actions, give just the recommended next action the solid lapis fill.
+- **Track.** When the job narrows to one session, keep the same header and scene. Replace the columns with one centered timer or one empty state that points back to the task list. Leave the surrounding canvas open.
+- **Dark mode when requested.** Keep the warm light direction. Start with canvas #16140F, ink #EFE9DC, secondary ink #B8B0A0, lapis #93ADF0 and sepia #C7A67F. Check glass against the lightest part of the scene.
 
 ## 2b. Page mode (landing pages, pitches, portfolios)
 
@@ -88,9 +97,20 @@ For each important path, record the trigger, what stays in view, the destination
 
 Use the router's existing focus and scroll behavior where it meets the plan. For custom heading focus use tabindex="-1" and focus({preventScroll:true}) after mount. Preserve a visible focus ring. If a returning item disappeared, choose the nearest remaining item or list heading.
 
+### App motion reference · one session across screens
+
+BearPlans shows how an action can follow a person across tabs. Use this pattern only when a real activity continues elsewhere.
+
+1. **Start.** In Assistant, accepting a focus proposal starts the clock immediately. A visual copy of that proposal lifts 10 px and settles into the live bar over 720 ms. Reserve this longer movement for a change of location. Ordinary Start buttons need no flight.
+2. **Continue.** Keep the task name, time and pause control in the bar across tabs. Track shows the full timer instead. Both read from one session. Changing screens must never reset the clock or duplicate controls.
+3. **Finish.** When the session ends, retire the bar. Cancel its exit on Undo. When paused, hold the activity dot still and label the state in words.
+4. **Focus.** Opening a task from Feed focuses that task in Plan. Switching tabs keeps focus on the tab. Undo returns focus to the affected row. An animated copy never receives focus.
+5. **Test.** Start, switch tabs mid-flight, open Track, pause, return, finish and immediately undo. Verify one correct timer and one usable control set throughout. Repeat with motion off and no measurable destination. Show the current state directly in either case.
+
 ### Choose the pace
 
 - **Controls.** Leave kit motion intact. For custom controls use 80–120 ms on press and 160–220 ms on release or hover. Give keyboard focus the same emphasis immediately.
+- **App screen entry.** BearPlans fades the content up 6 px over 500 ms with cubic-bezier(0.22, 1, 0.36, 1). Keep the navigation and 40 s background drift continuous. Use this for a distinct workspace change. Skip the rise when a live bar is already moving.
 - **Frequent tasks.** Use 160–240 ms for a panel or tab change. A fade or 4–8 px shift is enough. Show input feedback immediately.
 - **Page changes.** For a portfolio use SamWEB's overlapping 420 ms exit and 600 ms entrance as a starting point. Keep the shared artwork sharp. If there is no shared object, a subtle scale from 1.015 to 1 can bring the new scene into focus. Keep reading text crisp. Use --ease-out and avoid bounce.
 - **Ambient motion.** Slow or pause the scene when a detail opens. Skip scroll reveals during page entry. Keep the result visible even if media, glass or animation fails. Keep timed indicators accurate and provide a text equivalent.
