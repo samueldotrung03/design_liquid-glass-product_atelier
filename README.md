@@ -1,19 +1,16 @@
 # Liquid Glass Atelier
 
-A design workflow for apps and portfolios with daylight scenes, lapis controls and sepia sketches.
+Use [Setup](design-liquid-glass-setup.skill) once per workspace, then use [Atelier](design-liquid-glass-atelier.skill) for either design workflow. Download both packages together when starting a new project.
 
-## Start here
+| Design folder | Reference | First test |
+| --- | --- | --- |
+| [Product design](skills/design-liquid-glass-atelier/product-design/) | BearPlans Atelier | Start a task, switch views and return without losing progress. |
+| [Landing page](skills/design-liquid-glass-atelier/landing-page/) | SamWEB | Open a project and return to the same card and scroll position. |
 
-1. Use [Setup](design-liquid-glass-setup.skill) to prepare the project, tokens and design rules.
-2. Use [Atelier](design-liquid-glass-atelier.skill) to map the main task and its return path. [Read the skill](skills/design-liquid-glass-atelier/SKILL.md).
-3. Build one complete round trip with motion off. Check focus and scroll restoration. Add one visual cue and test it on phone and desktop before applying it elsewhere.
+[Workspace setup](skills/design-liquid-glass-setup/SKILL.md) identifies the stack, prepares glass, tokens, fonts and scene, and records the routes and [review rules](skills/design-liquid-glass-setup/DESIGN_RULES.md). Existing projects keep their folder names.
 
-For a portfolio, try opening a project and going back. The artwork connects the two views. On return, the same card should be visible and ready for keyboard input.
+[Atelier](skills/design-liquid-glass-atelier/SKILL.md) selects the appropriate guide. For a combined site, test the journey from the landing page into the product and back. Share visual tokens while keeping navigation, motion and review checks specific to each surface.
 
-The motion guidance draws on [SamWEB's project artwork](https://github.com/samueldotrung03/SamWEB-workspace/blob/b224cc8/src/lib/components/Plate.svelte), [page transitions](https://github.com/samueldotrung03/SamWEB-workspace/blob/b224cc8/src/app.css) and [navigation](https://github.com/samueldotrung03/SamWEB-workspace/blob/b224cc8/src/lib/lead.js). The skill describes the behavior. Projects implement it in their own framework.
+The landing guide draws on SamWEB's [project artwork](https://github.com/samueldotrung03/SamWEB-workspace/blob/b224cc8/src/lib/components/Plate.svelte), [transitions](https://github.com/samueldotrung03/SamWEB-workspace/blob/b224cc8/src/app.css) and [navigation](https://github.com/samueldotrung03/SamWEB-workspace/blob/b224cc8/src/lib/lead.js).
 
-The [original upload](archive/design-liquid-glass-atelier.skill) and v3 ZIP are older versions. Use the root Atelier file for the revised guidance.
-
-## App reference
-
-BearPlans Atelier (port 5180) informs the [app layout](skills/design-liquid-glass-atelier/SKILL.md#app-reference--bearplans-atelier-5180) and session behavior. Try accepting a focus proposal, switching tabs and opening the timer. The task stays recognizable as the available space changes. Save the longer animation for that handoff and keep repeated actions quick.
+The two root .skill packages mirror the source folders under skills/. The archive and v3 ZIP are historical versions.

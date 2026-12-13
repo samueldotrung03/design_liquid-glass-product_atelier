@@ -1,0 +1,46 @@
+# Product design · BearPlans Atelier
+
+1. **Start from features, not looks.** Before any layout, list the app's core features and the jobs a person does with them (for example: start a session, pick from a library, set an alarm, see history). If the request names no features, propose 4 to 6 and say they are a proposal.
+2. **Map the structure.** Decide the navigation: a bottom tab bar on phones (3 to 5 tabs), a sidebar or top bar on desktop. Every feature is reachable from it. Write the screen list and the main flow (from opening the app to finishing the key task) before building.
+3. **One screen per task.** Each screen has one clear purpose and one main action. Show the real working parts: lists, forms, settings, players, timers, history, with realistic sample data, never lorem ipsum or empty boxes.
+4. **Design every state.** For each screen: empty (first use), loading, error, and done or success. Include onboarding only if the app needs it to work.
+5. **Make it work.** Tabs switch, buttons do something, forms check their values, settings persist in local state. A prototype that only looks right is not finished.
+6. **Glass on the interface.** Navigation bar, toolbars, controls, sheets, popovers and the occasional focal card are glass. Content areas (lists, text, data) sit on plain or lightly tinted surfaces for reading. The living scene stays quiet in the background: dimmer, slower, and never competing with content.
+7. **Density fits use.** App screens are denser than a landing page: no giant headlines, no long scroll of sections. Things a person uses often sit within thumb reach on a phone.
+
+## App reference · BearPlans Atelier (5180)
+
+Use these proportions for a planner or similar desktop tool. Adapt them to the job in step 1.
+
+- **Plan.** Keep the app name left, glass tabs centered and settings right. Give the date more weight than the breadcrumb. Within 1080 px, pair a flexible task list with a 320 px progress card across a 16 px gap. Below 900 px stack the compact summary above the list. At 390 px use 16 px gutters and keep the first task within reach.
+- **Reading surfaces.** Group rows on warm paper with fine ink dividers. Use ink #1B1A17 and secondary ink #55524B. Let faint sepia geometry peek out beyond the right edge of the summary. If space runs out, crop the drawing before shrinking text. In repeated actions, give just the recommended next action the solid lapis fill.
+- **Track.** When the job narrows to one session, keep the same header and scene. Replace the columns with one centered timer or one empty state that points back to the task list. Leave the surrounding canvas open.
+- **Dark mode when requested.** Keep the warm light direction. Start with canvas #16140F, ink #EFE9DC, secondary ink #B8B0A0, lapis #93ADF0 and sepia #C7A67F. Check glass against the lightest part of the scene.
+
+## Prototype one task first
+
+Choose the most frequent action. Build its starting state, result, error recovery and return path before expanding the screen set. Keep feedback beside the control. A visible result can confirm success on its own.
+
+| Path | Visual cue | Keyboard focus and return |
+| --- | --- | --- |
+| List → inspector | Keep the selected row visible. Fade in the inspector beside it. | Keep focus on the row for a preview. For a modal, move focus inside, contain Tab, and return to the opener on close. |
+| Tab → tab | Keep the frame still. Move the active marker and replace the content. | Keep focus on the selected tab. Let Tab enter the panel. |
+
+- **App screen entry.** BearPlans fades the content up 6 px over 500 ms with cubic-bezier(0.22, 1, 0.36, 1). Keep the navigation and 40 s background drift continuous. Use this for a distinct workspace change. Skip the rise when a live bar is already moving.
+- **Frequent tasks.** Use 160–240 ms for a panel or tab change. A fade or 4–8 px shift is enough. Show input feedback immediately.
+
+## App motion reference · one session across screens
+
+BearPlans shows how an action can follow a person across tabs. Use this pattern only when a real activity continues elsewhere.
+
+1. **Start.** In Assistant, accepting a focus proposal starts the clock immediately. A visual copy of that proposal lifts 10 px and settles into the live bar over 720 ms. Reserve this longer movement for a change of location. Ordinary Start buttons need no flight.
+2. **Continue.** Keep the task name, time and pause control in the bar across tabs. Track shows the full timer instead. Both read from one session. Changing screens must never reset the clock or duplicate controls.
+3. **Finish.** When the session ends, retire the bar. Cancel its exit on Undo. When paused, hold the activity dot still and label the state in words.
+4. **Focus.** Opening a task from Feed focuses that task in Plan. Switching tabs keeps focus on the tab. Undo returns focus to the affected row. An animated copy never receives focus.
+5. **Test.** Start, switch tabs mid-flight, open Track, pause, return, finish and immediately undo. Verify one correct timer and one usable control set throughout. Repeat with motion off and no measurable destination. Show the current state directly in either case.
+
+## Review
+
+- Complete one real task with keyboard only and repeat at 390 px. Check that selection, drafts and scroll survive a round trip.
+- Trigger a failed save and retry. Confirm there is one result, then undo it where supported.
+- Check every feature from navigation. Verify empty, loading, error and success states. Keep marketing content outside the working interface.
