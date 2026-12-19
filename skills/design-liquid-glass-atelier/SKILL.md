@@ -1,112 +1,89 @@
 ---
 name: "design-liquid-glass-atelier"
-description: "Design or restyle an app (BearPlans layout and motion) or a landing page (SamWEB transitions) in Samuel's liquid glass style: calm cinematic daylight scenes under glass, lapis accent, sepia Da Vinci sketches, checked against the design rules after each milestone."
+description: "Design, implement or critique Samuel's Liquid Glass-inspired app screens and landing pages. Choose material hierarchy, purposeful fluid motion, readable fallbacks and a distinct composition before coding; verify the real interaction, not just a screenshot."
 ---
 
 # Liquid Glass Atelier
 
-This skill applies Samuel's design: where glass goes, what sits behind it, and how the page looks, reads and moves. Installing the kit and adding tokens is `design-liquid-glass-setup`'s job.
+Make the important content easy to see and the next action easy to understand. Glass and motion explain that structure; they are not decoration quotas. This is a web/Electron design method, not a claim of native Apple Liquid Glass or automatic platform accessibility.
 
-## 0. Make sure the project is set up
+## Samuel’s minimal, interaction-first direction
 
-Look for `LIQUID_GLASS.md` at the project root. If it is missing, run `design-liquid-glass-setup` first, then come back. Read it to learn the path (React kit or CSS glass) and where the tokens live. Also read `DESIGN_RULES.md`; if missing, use setup section 7 to add it without reinstalling the kit. Kit docs are in the local folder `${LIQUID_GLASS_HOME:-$HOME/.claude/vendor/liquid-glass-design_clone}/skills/liquid-glass/`; read them there, never online.
+- Write new UI titles and headings without a trailing full stop. Preserve exact supplied names, abbreviations and approved wording; do not strip punctuation from ordinary sentences or data.
+- Show the useful action and its visible result in the first view when that is the task. Use one clear focal interaction, then reveal secondary options as needed. A demo stays labelled as a demo and cannot invent backend success.
+- Do not add an explanatory kicker, subtitle or description to every section. Keep the design contract and effect rationale in the work notes, not as instructions on the page. Prefer a working control and changed state to a paragraph announcing what it does. Retain concise labels, necessary help, error/recovery text and accessible names.
+- Minimal means low visual and decision load, not sparse but inert. Remove duplicate framing, competing containers and decorative affordances before removing useful controls or meaning. Let a real state change supply feedback; motion reinforces it rather than substituting for it.
 
-## 1. Kit rules (React path)
+## 1. Frame the experience before choosing effects
 
-- Never edit files in `components/liquid-glass/` or write a shader of your own. Style only with documented props, `className` (`bg-*`, `text-*`, size, position) and `--glass-tint`.
-- One component per need, picked by its verb (Press = `GlassButton`, Travel = `GlassTabs`, Hold = `GlassCard`, Share = `GlassButtonGroup`, Unfold = `GlassPopover`, Rise = `GlassDialog`, Arrive = `GlassToaster`; full table in the local kit SKILL.md). Call each one as its example in `references/components.md` does; never copy the example's text or links.
-- Import only `GlassButton`, `GlassActionButton`, `GlassTabs`, `GlassBadge`, `GlassSlideToConfirm`, `GlassCard`, `GlassButtonGroup` from the index; everything else from its own file.
-- Hand `onAction` and `onConfirm` the real promise, never a timer.
-- One row is 40px or 48px tall with one `size` for every control. Glass buttons stay 8px or more apart, or share one `GlassButtonGroup`.
-- No WebGL or reduced-motion fallback around a component; it has its own.
-- For a full screen, read `references/layout.md` first.
+Read the task, existing product rules, `LIQUID_GLASS.md` and `DESIGN_RULES.md`. Keep the working app, landing page and concept experiment separate. If setup is missing, use `design-liquid-glass-setup`; preserve the framework, local kit and existing user work. A skill does not authorize shipping, installing packages or changing global settings.
 
-On the CSS path use the `.glass` class from setup, on the same places glass would go below.
+For a meaningful new screen or concept, write a compact **design contract** in the existing task notes:
 
-## 2. Pick the mode first
+- **Person and decision:** who is here, what they need to do or understand, and the one action or result this view supports.
+- **Evidence and truth:** real product state, supplied screenshot or explicitly labelled fictional example. List which promises are implemented, prototypes or unbuilt. Never turn roadmap features into shipping claims.
+- **Hierarchy:** the content that must remain sharp; controls that float above it; the area allowed to be expressive. Explain why the chosen glass surface helps, and why another plausible surface stays solid.
+- **Continuity:** start, result, recovery and return. Name the object whose identity stays stable, the motion cue, and the no-motion equivalent.
+- **Constraint and verification:** palette/asset constraints, narrow/zoom layout, a costly effect to avoid, and one success and one interruption/failure check. Mark assumptions rather than asking about reversible cosmetic details.
 
-| The request is for… | Mode |
-| --- | --- |
-| An app, a product, a tool, a dashboard, a prototype, or "product design" | App mode (2a). This is the default when unsure. |
-| A landing page, a marketing site, a pitch, a portfolio or personal site | Page mode (2b). |
+Choose the structure from that contract, not from a favorite component or a generic hero template. For alternatives, change a consequential composition, narrative or interaction hypothesis, not merely the gradient. See [Decision examples and comparison](references/decision-and-review.md).
 
-An app is something a person uses, not something that sells itself. Never give an app a hero, a slogan, a promise headline, testimonials or marketing sections, unless Samuel asks for a separate landing page too.
+## 2. Select the mode and visual profile
 
-Read the selected guide before planning the first screen.
+- **Working product:** [Product design](product-design/README.md). Task state, navigation and recovery lead. No marketing hero or testimonial sections inside the app.
+- **Landing page / portfolio:** [Landing page](landing-page/README.md). A visitor's question, honest evidence and real destination lead. Keep it outside signed-in product routes; test the transition and Back.
+- **Comparison exercise:** use one truthful content/claim set and comparable primary interaction; vary composition, material placement and motion intent. A concept is not an installed app.
 
-- [Product design](product-design/README.md) covers BearPlans layouts, task states and session continuity.
-- [Landing page](landing-page/README.md) covers SamWEB storytelling, project transitions and navigation.
+Preserve the requested brand and existing design system. The historical Atelier daylight profile is warm paper `#FBF8F1`, ink `#1B1A17`, lapis `#1F4FB8`, Inter text. It is a starting profile, not a compulsory palette. Sepia sketches, IM Fell marginal notes and Da Vinci imagery belong only to that expressly selected historical profile. Do not inject them into a Liquid Glass-only request or erase them from an existing approved design. For a six-concept exploration, test distinct coherent profiles without implying the user has chosen a new default.
 
-For a project with both, apply each guide to its own routes. Share tokens and components. Keep the site header outside the working app. Test the landing action into the app and browser Back.
+## 3. Assign material by role
 
-## 3. Visual language
+Use a content plane and a functional plane. Apple separates Liquid Glass navigation/controls from standard content materials; adapt that hierarchy, not its pixels. ([Materials](https://developer.apple.com/design/human-interface-guidelines/materials))
 
-- Daylight canvas (`--canvas` #FBF8F1) over most of the page, dark ink text.
-- One colour family, lapis (#1F4FB8). Pale lapis tints light the hero; full strength only on the main action. Keep a product's own colours inside real screenshots.
-- Da Vinci layer: sepia (#8B6B4A) sketches, construction lines and mirror-writing style notes behind the glass, gathered along one edge and leading the eye to the action or the key product detail. Leave quiet space behind the headline. Van Gogh brushwork can replace the sketches when asked; use one, never both.
-- Inter for UI and body; IM Fell English italic only for short margin notes and figure captions.
-- Figure titles and captions never end with a period.
-- `GlassCard` tint: light `0.85`, dark `0.62`. Push `--glass-tint` toward lapis only when a surface needs colour.
+- Keep reading, task lists, long forms and primary product evidence on stable, mostly solid or softly tinted surfaces. Text stays crisp; don't refract letters.
+- Selective glass can help navigation, a compact toolbar, a transient panel or control feel separate from what is behind it. Avoid glass inside glass and large repeated frosted layout boxes.
+- Clear glass requires useful background structure. Over flat color, weak evidence or noisy text, prefer tint/solid rather than adding an image just to justify refraction.
+- A landing-page product vignette may be framed by one floating surface, but it is an **illustrative exception**, not permission to glass every content card. Keep its interior legible and identify simulated states.
+- Make the material convincing through a coherent light direction, a readable contour, background depth and a continuous response to interaction. A glow or white border alone is not liquid glass. With the kit, let its lensing do the work; with CSS, use restrained edge highlights/tint/softening and describe the approximation honestly. Compare effects on and off: the effect should add separation or tactile character without taking the content away. ([Meet Liquid Glass](https://developer.apple.com/videos/play/wwdc2025/219/))
+- Keep a glass button’s label and icon directly on **one continuous button surface**, not on a separate dark patch, chip or nested pill. Tune ink, full-control tint/opacity, edge and underlying background together; use a readable solid fallback when needed. Numeric kit defaults are not a contrast certificate. Evaluate the composed pixels across relevant bright/dark backgrounds and default, hover, focus and active states, not text CSS alone.
+- A scene is optional. Start static. Use ambient motion only when the contract gives it a purpose and it leaves the product/action dominant. Stop or omit it when it competes, wastes resources, or becomes the only source of visual interest.
 
-## 4. Mood: calm, immersive, cinematic
+## 4. Reuse the implementation safely
 
-The whole experience should feel calm and immersive: minimal glass controls floating over a slow, cinematic scene.
+Check the [source registry and control contract](references/decision-and-review.md#source-registry-and-control-contract) before building a requested Atelier control. Samuel’s design workflow and the component runtime are distinct sources. On a compatible, authorized kit project, use the exact component for the job, including its real opener and live content. A glass-looking trigger or a restyled native popup does not deliver an Atelier dropdown.
 
-- **Minimal interface.** Few controls per screen, generous empty space, one main action. Remove anything that doesn't help the person's next step.
-- **A living scene behind the glass.** Put a slow-moving daylight scene behind the key screens or the hero: soft mist over still water, sun rays through leaves, a pale sky with drifting clouds, or light moving slowly across the product. Use video, a canvas or layered CSS gradients. Mark `GlassCard` as `live` where something moves behind it.
-- **Cinematic lighting.** One warm light source from the upper left, light falling off gently across the page, soft depth of field on the scene, and a faint grain. Light should lead the eye to the main action or the key detail, as the sepia sketches do.
-- **Daylight stays the default.** The scene sits on the daylight canvas and lapis family. Use a dark scene only when Samuel asks for one.
-- **Readable over the scene.** Keep the scene soft enough that text on glass passes WCAG AA contrast. Dim or blur the scene behind long text rather than making the glass heavier.
-- **Calm words.** Short, kind, plain sentences. No pressure, urgency or guilt words.
-- **Honest concepts.** A UI exploration is labelled as a concept, with no invented reviews, user counts or stats.
+- Keep `components/liquid-glass/` byte-identical to the authorized kit. No new shader, rewritten engine or package upgrade for visual polish. Use documented props, `className`, sizes and `--glass-tint`.
+- Pick by behavior from the local kit, not by the word “dropdown.” A selected value uses `GlassSelect`; plain commands use `GlassDropdownMenu`. Use the verified direct module, props, theme and supplied interaction; borrow the API pattern, not demo copy, URLs, data or install commands.
+- Only `GlassButton`, `GlassActionButton`, `GlassTabs`, `GlassBadge`, `GlassSlideToConfirm`, `GlassCard`, `GlassButtonGroup` use the index; other components use their own files. Group items are plain controls, not nested glass buttons.
+- Give async controls the actual operation's promise, not a completion timer. Preserve errors, cancellation and retries. Match control sizes within a row; keep useful spacing and touch targets without forcing labels to clip. Dropdowns/selectors also need visually balanced text, indicator and boundary spacing; use the [control geometry gate](references/decision-and-review.md#control-geometry) rather than trusting equal CSS padding.
+- Test the kit's supplied reduced-motion and renderer fallback behavior in the integrated page. Do not wrap it with competing animation or reimplement its fallback. If a required outcome fails, use documented customization or an authorized alternative; report unsupported behavior instead of certifying it.
 
-## 5. Motion and focus
+For a plain utility control, unsupported stack, or approved accessible fallback, keep appropriate native semantics. If the requested Atelier component cannot be reused safely, name the gap and label the alternative as native or a CSS approximation, not canonical kit behavior. `backdrop-filter` is not native Liquid Glass refraction. Provide a solid style when filtering is unavailable. Do not port the shader or change the framework solely for a glass effect.
 
-Plan movement with the screen map in step 2. Build the complete flow with motion off first. Then add one cue at the point where a person could lose their place.
+## 5. Make motion explain change
 
-### Map the handoff
+Build a usable static round trip first. Then choose one motion cue that answers **what changed, where did it go, or what remains the same?** Read [Motion and verification](references/decision-and-review.md#motion-contract) for more complex transitions.
 
-For each important path, record the trigger, what stays in view, the destination, and what Back or Close restores. Start with one round trip.
+- Smooth does not mean slow: preserve continuity when retargeting an interrupted movement using the existing animation primitive, or settle gracefully when continuity is not possible. Use restrained fluid deformation only where it reinforces the same control or object; keep reading text undistorted.
+- State/press feedback happens immediately. Never wait for decoration before accepting another input. Motion should be interruptible, reversible or able to settle without duplicated state.
+- Keep object identity, focus, history and scroll coherent. Passive scrolling updates an indicator only; it must not steal focus. Move heading focus on explicit navigation when the router does not handle it. Visual duplicates are inert, hidden from assistive technology and never alternate interactive owners.
+- Prefer opacity and transforms for page-owned movement. Don't animate full-screen blur, backdrop-filter or a whole reading plane to simulate fluidity. Profile actual work; a transform is not automatically cheap when it repaints a large glass area.
+- Kit control motion stays inside the component contract. For custom transitions use project tokens; tune by distance, frequency and task, not a mandatory duration. SamWEB's longer artwork transition is an optional reference, not a default for every click.
+- With reduced motion, remove travel, zoom, elastic/staggered/ambient movement and show the same result directly. Handle the preference at initial render and when it changes: cancel or settle running CSS/WAAPI/RAF decoration and prevent old completion callbacks from restoring unwanted motion or hiding content. Keep functional countdowns and data updates accurate. A brief non-spatial fade is optional if comfortable; content must never remain hidden.
+- If any autoplay movement lasts beyond five seconds alongside content, supply an accessible pause/stop/hide control unless it is essential. A slow scene still moves. Auto-updating information alongside other content needs a pause/stop/hide or frequency control unless essential, without the five-second exception. Keep controls usable with media blocked. ([Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html))
 
-Use the router's existing focus and scroll behavior where it meets the plan. For custom heading focus use tabindex="-1" and focus({preventScroll:true}) after mount. Preserve a visible focus ring. If a returning item disappeared, choose the nearest remaining item or list heading.
+## 6. Verify what the person can see and do
 
-### Choose the pace
+Use the focused matrix in [Decision and review](references/decision-and-review.md#minimum-evidence). Blocking failures are: wrong/absent result, hidden or unreachable controls, lost meaningful focus/state, unreadable required content, motion preference ignored, or a broken fallback. A screenshot alone cannot clear them.
 
-- **Controls.** Leave kit motion intact. For custom controls use 80–120 ms on press and 160–220 ms on release or hover. Give keyboard focus the same emphasis immediately.
-- **Ambient motion.** Slow or pause the scene when a detail opens. Skip scroll reveals during page entry. Keep the result visible even if media, glass or animation fails. Keep timed indicators accurate and provide a text equivalent.
+Test a wide view and a narrow view, including 320 CSS px for web reflow. Separately test genuine 200% text enlargement, including pixel-sized labels; changing only the root font size is insufficient when some text uses px. Label a computed-font stress probe separately from real browser zoom. Inspect children against their containers, not only document width: clipped buttons can hide behind `overflow:hidden` while the page reports no horizontal scroll. Test keyboard, no-hover/touch, reduced motion, interrupted input, no filter/media, light/dark if offered, and the brightest/darkest relevant background states.
 
-### Implement and verify
+For text aim at WCAG AA: normal text 4.5:1; large text 3:1 under its size/weight definition. Evaluate actual composed backgrounds at required states, not token values alone. Required UI boundaries/state cues need 3:1 non-text contrast where that criterion applies; color alone cannot encode the state. Explicitly record measurement limits for dynamic backgrounds. ([Text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [Non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html))
 
-Use native View Transitions when supported by the router and browser. Give the same artwork a stable name based on its ID, unique in each view. If duplicates exist, name only the selected instance. Use a single navigation handler and let normal navigation work without the API. Never wait for an animation to finish before accepting input.
+Honor platform preference signals when supported, but web media-query support varies. For effect-heavy pages provide a clear Reduce Effects option: opaque readable surfaces and paused decorative effects, without changing the OS. Preserve access to content and navigation when effects fail. Do not claim WCAG conformance, Apple HIG certification, native VoiceOver coverage or smooth frame rate from a small test set.
 
-Prefer opacity and transforms. Avoid full-screen animated blur on layered glass. If links move into a bar, keep one interactive set at a time. Make visual copies inert, hidden from assistive technology and unable to intercept taps. Preserve focus when switching sets. Reverse from the current position on interruption, or settle immediately on resize.
+## 7. Review, repair and hand back
 
-With prefers-reduced-motion, skip travel, zoom, blur, stagger and scene drift. Show the final state immediately with a still scene and a clear selected marker. Keep the same focus and history behavior.
+Before calling each meaningful design pass done, run the [visual acceptance gate](references/decision-and-review.md#visual-acceptance-gate) on the exact revision, including changed states. A previous pass does not clear a new layout or copy change. Record **problem → impact → rule/goal → smallest fix → retest** at each material milestone. Retest the exact new state and adjacent round trip. For an authorized swarm, follow `swarm-engineering`: one owner per file, scoped handoffs, independent behavior review and a single integration queue. Peer opinions do not substitute for observable tests.
 
-At each milestone test the round trip using pointer and keyboard. Try rapid Back, a direct detail URL, interrupted navigation, slow images and reduced motion. Check for a jump, double image, hidden heading, stale selection or lost focus. Record what you tested and what remains unverified.
-
-## 6. Writing
-
-Samuel writes in English as a second language. Keep page copy short, plain and in whole sentences. When he gives wording, keep his meaning, fix the grammar, and show him the final lines before shipping. Dialog copy follows Apple's alert rules: verb buttons, Cancel first, main action last, never Yes/No. Before finishing, list all visible text for Samuel to check.
-
-## 7. Review after each milestone
-
-A milestone is: the navigation and screen list are built, each screen (or page section) is finished, and the work is about to be handed back. At each one, check the work against `DESIGN_RULES.md` before going on.
-
-- Check on a 390px narrow render and a wide one, with text size at 200%, with keyboard only, and with reduced motion on.
-- Report each problem in three parts:
-  - **What:** the problem, on which screen or control.
-  - **Why:** the rule in `DESIGN_RULES.md` it breaks.
-  - **Fix:** the change, in the project's framework.
-- Fix every **(blocking)** problem before the next milestone. List the others for Samuel with your suggested fix.
-- End the review with a short line: which milestone, how many rules checked, what was fixed, what is left.
-
-## 8. Before you finish
-
-- The last milestone review is done, with no blocking problems left.
-- Kit files untouched, imports from the right file, real promises, one height per row, 8px between glass buttons.
-- Glass follows the selected guide; clear glass has something to bend.
-- Colours are canvas, ink, lapis and sepia only; full lapis only on the main action.
-- No caption or figure title ends in a period.
-- The screen feels calm: one main action, a slow scene behind the glass, text on glass at WCAG AA contrast.
-- Check a wide and a 390px narrow render: complete the selected guide’s review. Tab through the controls and see focus. Turn on reduced motion. Report which states you checked.
+Give the user concise findings, the exact concept or build tested, and any gaps. Keep copy plain; show final supplied wording edits before public shipping when required. A multi-concept handoff should ask what to keep, remove or combine, not declare one objectively best. Source links below support principles, while local timings, palettes and component conventions remain design choices.

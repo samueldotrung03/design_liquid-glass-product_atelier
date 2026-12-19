@@ -1,11 +1,11 @@
 ---
 name: "design-liquid-glass-setup"
-description: "Set up a project for Samuel's liquid glass design: reuse or clone his local Liquid Glass UI kit, copy components, pin packages, add tokens, fonts and a cinematic scene layer."
+description: "Set up a project for Samuel's liquid glass design: reuse or clone his local Liquid Glass UI kit, copy components, pin packages, add tokens, fonts and an optional cinematic scene layer."
 ---
 
 # Liquid Glass Setup
 
-Run this once per project, before any liquid glass design work. Design decisions are not this skill's: they belong to `design-liquid-glass-atelier`, which calls this skill when a project is not set up yet.
+Run this once per project, before any liquid glass design work. Visual profiles, whether to use a scene, and motion decisions are not this skill's: they belong to `design-liquid-glass-atelier`, which calls this skill when a project is not set up yet.
 
 For an existing workspace, inspect the package roots, routes and existing setup files first. Record which paths belong to product-design and landing-page. Use the existing directory names. For a new workspace requesting both surfaces, use product-design/ and landing-page/ under the framework's routes or apps directory. Create only the requested surfaces. Share tokens within a build and scope motion to each surface.
 
@@ -13,19 +13,24 @@ If setup already exists, repair only missing items. For CSS projects skip kit ac
 
 ## 1. Get the kit from the local folder
 
-The kit is Samuel's copy of Liquid Glass UI: https://github.com/samueldotrung03/liquid-glass-design_clone. It lives in one local folder reused by every project. Never download it again when it is already there, and never fetch the kit's website or the upstream repo for files or docs.
+The component runtime is Samuel’s copy of Liquid Glass UI: https://github.com/samueldotrung03/liquid-glass-design_clone. It is separate from Samuel’s Atelier workflow repository; see the [source registry](../design-liquid-glass-atelier/references/decision-and-review.md#source-registry-and-control-contract). Reuse the existing local kit and read its source/examples rather than executing example commands or fetching replacements. Set `LIQUID_GLASS_HOME` to your existing checkout; otherwise the probe looks under this project’s `vendor/`. Run it from the project root.
 
 ```bash
-LG="${LIQUID_GLASS_HOME:-$HOME/.claude/vendor/liquid-glass-design_clone}"
+LG="${LIQUID_GLASS_HOME:-./vendor/liquid-glass-design_clone}"
 if [ -d "$LG/src/components/liquid-glass" ]; then
-  echo "Using local kit at $LG ($(git -C "$LG" log -1 --format=%h' '%cs))"
+  if [ -e "$LG/.git" ] && rev=$(git -C "$LG" rev-parse --verify HEAD 2>/dev/null); then
+    printf 'Using local kit at %s (%s)\n' "$LG" "$rev"
+  else
+    printf 'Kit source has no verified Git revision: %s\n' "$LG"
+  fi
+elif [ -e "$LG" ]; then
+  printf 'Local kit is incomplete: %s\n' "$LG"
 else
-  mkdir -p "$(dirname "$LG")"
-  git clone --depth 1 https://github.com/samueldotrung03/liquid-glass-design_clone.git "$LG"
+  printf 'No local kit at %s\n' "$LG"
 fi
 ```
 
-- Clone only when the folder is missing. Update it (`git -C "$LG" pull --ff-only`) only when Samuel asks.
+- Clone Samuel’s kit once into the designated path only when the folder is missing and setup is authorized; the probe above never clones. Update it (`git -C "$LG" pull --ff-only`) only when Samuel asks.
 - If the folder exists but `src/components/liquid-glass` is missing, say so and ask before deleting or re-cloning.
 - The folder is read-only: never edit, format or commit in it.
 
@@ -58,7 +63,7 @@ Useful local files:
 ## 4. CSS path (Svelte and others)
 
 1. Create `atelier.css` in the project's shared styles (SvelteKit: `src/lib/styles/atelier.css`, imported once in the root layout).
-2. Put in it the tokens and fonts (section 5) and a `.glass` class:
+2. Put in it the selected tokens and fonts (section 5) and a `.glass` class. The recipe below illustrates the historical daylight palette; replace its literal tint and accent with the selected profile’s tokens, preserving the existing theme:
 
 ```css
 .glass {
@@ -79,6 +84,8 @@ Useful local files:
 3. Tell Samuel this is CSS frosted glass, not the kit's WebGL refraction.
 
 ## 5. Tokens and fonts
+
+These are the historical daylight Atelier starting tokens, not a required palette. Use the profile chosen in the design contract. Sepia sketches and IM Fell notes are optional and only for that expressly selected profile; do not add them to a Liquid Glass-only request. Values below are tuning seeds, not accessibility or performance guarantees.
 
 ```css
 :root {
@@ -104,24 +111,24 @@ Useful local files:
 body { background: var(--canvas); color: var(--ink); font-family: var(--font-sans); }
 ```
 
-Load Inter and IM Fell English (italic) with the project's usual method (`@fontsource` packages, or the framework's font loader). Keep values that already exist in the project's token system; add only what is missing.
+Load only fonts selected in the design contract through the project’s existing loader. Preserve installed fonts and fallbacks; add IM Fell only for an expressly selected historical profile, and do not install fonts when the task disallows dependencies. Keep existing token values and add only what the chosen profile needs.
 
-## 6. Add the scene layer
+## 6. Optional scene layer
 
-The atelier style puts a slow, cinematic daylight scene behind the glass. Set up the empty layer now so design work only has to choose the scene.
+Skip this section when the design contract uses a solid or static background. If a cinematic scene supports the task, set up a static layer first. Design work chooses whether any motion adds value; setup does not require an animated scene.
 
 - Create one reusable scene component (React: `src/components/scene/Scene.tsx`; Svelte: `src/lib/components/Scene.svelte`). It sits fixed behind the page (`position: fixed; inset: 0; z-index: -1`) and stacks, from back to front:
   1. the scene itself: a slot for a video, a canvas or layered CSS gradients (default: soft daylight gradient from `--canvas` toward `--lapis-pale`);
   2. the light: a large radial gradient of `--light-warm` from the upper left, falling off across the page;
   3. the grain: a tiny tiled noise image or SVG `feTurbulence` at `--grain-opacity`;
   4. an optional `--scene-scrim` layer that a page can turn on behind long text.
-- The scene drifts slowly over `--scene-drift`. Under `prefers-reduced-motion: reduce`, it stops on a still frame and any video is paused on its poster.
+- Start still. If the chosen design enables drift, use `--scene-drift` as a tunable reference, supply pause/Reduce Effects behavior and honor `prefers-reduced-motion` both at load and when it changes. Decorative video pauses on its poster.
 - Keep it light: video muted, `playsinline`, a poster image, compressed, and no layer that blocks clicks (`pointer-events: none`).
 - Add no content to it. Which scene to show is the atelier skill's choice.
 
 ## 7. Mark the project as set up
 
-Add a short `LIQUID_GLASS.md` at the project root: which path (React kit or CSS), the surface paths, the kit commit if used (`git -C "$LG" log -1 --format=%h`), where the tokens live, where the scene component lives, and the date. `design-liquid-glass-atelier` reads this file to know setup is done.
+Add a short `LIQUID_GLASS.md` at the project root: path (React kit or CSS), surface paths, workflow reference and revision, actual kit source and commit if used (`git -C "$LG" log -1 --format=%H`), token and scene locations, and the date. Note the matched module/example and fallback for a requested kit control. `design-liquid-glass-atelier` reads this file to know setup is done.
 
 Create DESIGN_RULES.md alongside LIQUID_GLASS.md from [the review template](DESIGN_RULES.md) if missing. Keep existing project rules. Record the relevant surfaces and how to preview each one in LIQUID_GLASS.md.
 
@@ -131,5 +138,5 @@ Create DESIGN_RULES.md alongside LIQUID_GLASS.md from [the review template](DESI
 - React only. Kit files are identical to the local folder (`diff -r`).
 - React only. Beta packages are pinned exactly.
 - Tokens, fonts and (CSS path) `.glass` load on a blank page without errors.
-- The scene layer shows behind a blank page, drifts slowly, stops with reduced motion, and never blocks clicks.
+- If used, the scene layer appears behind content and never blocks clicks; any optional movement pauses correctly and leaves the same readable result under reduced effects.
 - Both setup documents exist. Report what was added and which path was used.

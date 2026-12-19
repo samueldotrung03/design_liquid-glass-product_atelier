@@ -1,28 +1,29 @@
 # Landing pages and portfolios · SamWEB
 
-- Glass is for controls and for one focal pop-up, never for layout boxes. Sidebars, sections and panels are plain.
-- Each page has one memorable moment: one short promise, one action, one real product scene. Float one lightly frosted panel (`GlassCard`, or `.glass`) at the edge of that scene so a sliver of the artwork shows through its margin. Inside it, show one real result or changed state.
-- Clear glass needs something to bend: the living scene (section 4), a photo, a screenshot or the sepia sketch layer. Over a flat colour, use `material="tinted"` with a `bg-*` class (or `.glass--tinted`).
-- Put the strongest evidence next to the promise it supports. Claim only what a real screen, recorded run or demo shows; label concepts as concepts.
-- The middle of a page answers the questions a visitor would really ask, each paired with a view of the product. The close returns to the opening motif and names the next action honestly.
+Apply the main skill’s design contract and choose the profile before reading this guide. SamWEB is a continuity reference, not a compulsory composition, colour palette, illustration style or timing system.
 
-## Storyboard one visit
+## Compose the visit
 
-Choose the evidence before writing the headline. For a new visitor, show the outcome first. For a returning visitor, make the demo or project easy to reopen. Reserve space for screenshots and captions before media loads.
+1. Establish the visitor’s decision, a truthful promise and a real primary destination. Use an actual product state as evidence when available; otherwise label the preview as a concept with fictional data. Keep the claim within the demonstrated behavior.
+2. Choose a distinctive arrangement that supports that decision. A result-first opening, editorial explanation, tactile preview or guided sequence can all work. Do not let a standard hero/bento pattern determine the story.
+3. Keep the strongest evidence legible near its claim. Readable content remains on a stable plane. Navigation and concise controls may float on selective glass. A single focal product vignette can use an illustrative glass frame if it clarifies the outcome, but no repeated glass boxes around every section.
+4. Every subsequent section answers a concrete visitor question. Keep section landmarks, reading order and primary action understandable without animation. No fabricated testimonials, metrics, urgency or inactive CTA.
+5. On narrow views preserve one readable product detail, rather than shrink a whole dashboard. Recompose the vignette below the copy if it masks the action or evidence.
 
-## Motion and focus
+## SamWEB continuity patterns
 
-| Path | Visual cue | Keyboard focus and return |
+Choose one pattern only when the interaction needs it.
+
+| Path | Useful cue | Focus and return |
 | --- | --- | --- |
-| Project card → detail | Carry the same artwork into the detail header. Let the surrounding page fade. | Focus the new heading on forward navigation. Back restores the original card and scroll position. |
-| Opening links → section | On a portfolio, the links can settle into a fixed bar. Keep the selected label visible. | On link activation, focus the section below the bar. Passive scrolling only updates the active marker. |
+| Project card → detail | Carry the selected artwork into its destination; other content may fade | Focus new heading on forward entry. Back restores originating card and scroll. Direct entry needs no shared transition. |
+| Opening links → section | Links can settle into a persistent bar without replacing semantic links | Passive scroll changes only the active marker. Explicit activation moves focus to the section below the bar. Keep one interactive set. |
+| Guided preview → result | Reveal one decision and consequence with user-controlled pacing | Maintain current step and clear Back/Close. Reduced motion displays same result directly. |
 
-- **Page changes.** For a portfolio use SamWEB's overlapping 420 ms exit and 600 ms entrance as a starting point. Keep the shared artwork sharp. If there is no shared object, a subtle scale from 1.015 to 1 can bring the new scene into focus. Keep reading text crisp. Use --ease-out and avoid bounce.
+SamWEB’s overlapping 420ms exit / 600ms entrance is a historical artwork-transition reference, not a rule for ordinary controls. Use existing tokens and test the actual distance and frequency. Keep artwork and text sharp, accept interrupted input and preserve native links/history. For a cinematic intro, make Skip immediately usable; never hide essential content behind completion.
 
-- Let the opening links settle into the header when they reach it. Reverse smoothly if the visitor scrolls back halfway. Keep native anchors usable without animation.
-- For a project grid, carry only the selected image into its detail view. Never replay the whole introduction on Back.
-- For a guided demo, show one decision and its consequence per step. Give the visitor control of the pace and a visible Skip action for cinematic openings.
+A static daylight scene is valid. Decorative motion is optional and has pause/reduced-effect behavior. No scene, sepia sketch, serif note, scale or drift is required solely to qualify as Liquid Glass.
 
-## Review
+## Review and compare
 
-At 390 px and desktop width, check the promise, action and evidence together. Follow the action to its actual destination and back. Open a detail URL directly. Test with images delayed, motion off and keyboard only. Verify that the final result remains readable without scrolling through an animation.
+Use the main skill’s behavior matrix on the actual rendered visit: primary action and return, keyboard, narrow reflow, enlarged text, direct entry, slow media, interrupted transition, reduced effects and contrast across relevant backgrounds. Comparison concepts should share a truthful content set and comparable action but test different visual hypotheses. Hand back the differing hypotheses and verified gaps, then ask which parts to keep or combine.
