@@ -13,10 +13,10 @@ If setup already exists, repair only missing items. For CSS projects skip kit ac
 
 ## 1. Get the kit from the local folder
 
-The component runtime is Samuel’s copy of Liquid Glass UI: https://github.com/samueldotrung03/liquid-glass-design_clone. It is separate from Samuel’s Atelier workflow repository; see the [source registry](../design-liquid-glass-atelier/references/decision-and-review.md#source-registry-and-control-contract). Reuse the existing local kit and read its source/examples rather than executing example commands or fetching replacements. Set `LIQUID_GLASS_HOME` to your existing checkout; otherwise the probe looks under this project’s `vendor/`. Run it from the project root.
+The component runtime is Samuel’s copy of Liquid Glass UI: https://github.com/samueldotrung03/liquid-glass-design_clone. It is separate from Samuel’s Atelier workflow repository; see the source registry in the `design-liquid-glass-atelier` skill (`references/decision-and-review.md`). Reuse the existing local kit and read its source/examples rather than executing example commands or fetching replacements. Set `LIQUID_GLASS_HOME` to your existing checkout; otherwise the probe looks in `~/.claude/vendor/`, where one copy serves every project. Run it from the project root.
 
 ```bash
-LG="${LIQUID_GLASS_HOME:-./vendor/liquid-glass-design_clone}"
+LG="${LIQUID_GLASS_HOME:-$HOME/.claude/vendor/liquid-glass-design_clone}"
 if [ -d "$LG/src/components/liquid-glass" ]; then
   if [ -e "$LG/.git" ] && rev=$(git -C "$LG" rev-parse --verify HEAD 2>/dev/null); then
     printf 'Using local kit at %s (%s)\n' "$LG" "$rev"
