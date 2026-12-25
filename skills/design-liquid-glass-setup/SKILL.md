@@ -58,7 +58,7 @@ Useful local files:
 1. Copy `$LG/src/components/liquid-glass/` into the project's `src/components/liquid-glass/` byte for byte with `cp -R`, keeping file names and subfolders. Copy the whole folder unless Samuel asks for only some components.
 2. Add the packages the components import, at the exact versions in `$LG/package.json`: `@ui-sdk/core` and `@ui-sdk/react` pinned exactly (beta, never a range or `@latest`), plus `@hugeicons/react` and `@hugeicons/core-free-icons` for icons. Use the project's own package manager.
 3. Never edit the copied files afterwards. If a component imports a file the local copy lacks, stop and name the file.
-4. Add the tokens and fonts (section 5) to the global stylesheet, and map them into Tailwind v4 with `@theme` (`--color-canvas`, `--color-ink`, `--color-lapis`, `--color-sepia`, `--font-sans`, `--font-note`).
+4. Add the tokens and fonts (section 5) to the global stylesheet, and map them into Tailwind v4 with `@theme` (`--color-canvas`, `--color-surface`, `--color-raised`, `--color-ink`, `--color-ink-2`, `--color-lapis`, `--color-lapis-text`, `--color-sepia`, `--font-sans`, `--font-note`).
 
 ## 4. CSS path (Svelte and others)
 
@@ -92,7 +92,12 @@ These are the historical daylight Atelier starting tokens, not a required palett
   --canvas: #FBF8F1;   /* daylight background */
   --ink: #1B1A17;      /* text */
   --lapis: #1F4FB8;    /* the one accent; full strength only on the main action */
+  --lapis-text: #1F4FB8;
   --lapis-pale: #E6ECF8;
+  --focus-ring: #3291FF;  /* the kit's own ring colour */
+  --surface: #FDFBF6;
+  --raised: #FFFFFF;
+  --ink-2: #55524B;
   --sepia: #8B6B4A;    /* Da Vinci sketch ink */
   --font-sans: "Inter", system-ui, sans-serif;
   --font-note: "IM Fell English", Georgia, serif; /* italic notes and captions only */
@@ -107,6 +112,20 @@ These are the historical daylight Atelier starting tokens, not a required palett
   --dur-page-out: 420ms;
   --dur-page-in: 600ms;
   --dur-screen: 500ms;
+}
+/* dark: neutral page, lighter cards; add only when the project has a dark mode */
+:root[data-theme="dark"] {
+  --canvas: #121214;
+  --ink: #F2F1EE;
+  --lapis: #3C66D4;       /* fill, white text on it */
+  --lapis-text: #9DB8F5;  /* links, lines */
+  --lapis-pale: #1F2638;
+  --sepia: #D9BC94;
+  --surface: #1C1C1F;
+  --raised: #2A2A2E;
+  --ink-2: #C9C8C4;
+  --light-warm: rgb(255 214 170 / 0.06);
+  --scene-scrim: rgb(18 18 20 / 0.35);
 }
 body { background: var(--canvas); color: var(--ink); font-family: var(--font-sans); }
 ```

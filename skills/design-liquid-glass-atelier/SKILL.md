@@ -1,6 +1,6 @@
 ---
 name: "design-liquid-glass-atelier"
-description: "Design, implement or critique Samuel's Liquid Glass-inspired app screens and landing pages. Choose material hierarchy, purposeful fluid motion, readable fallbacks and a distinct composition before coding; verify the real interaction, not just a screenshot."
+description: "Design, implement or critique Samuel's Liquid Glass-inspired app screens, landing pages and single components (button, tabs, menu, dialog, chart, list and more). Choose material hierarchy, purposeful fluid motion, readable fallbacks and a distinct composition before coding; verify the real interaction, not just a screenshot."
 ---
 
 # Liquid Glass Atelier
@@ -50,11 +50,13 @@ Use a content plane and a functional plane. Apple separates Liquid Glass navigat
 
 ## 4. Reuse the implementation safely
 
+**Before building or changing any component, read [the component guide](references/components.md)** and the one card file it names. The kit says how to call a component; the card says how Samuel wants it to look, move and be checked. The card colours are the daylight Atelier profile and its dark version. When the contract selects another profile, map the same colour roles to its tokens; the layout, motion and check rules of the cards still apply.
+
 Check the [source registry and control contract](references/decision-and-review.md#source-registry-and-control-contract) before building a requested Atelier control. Samuel’s design workflow and the component runtime are distinct sources. On a compatible, authorized kit project, use the exact component for the job, including its real opener and live content. A glass-looking trigger or a restyled native popup does not deliver an Atelier dropdown.
 
-- Keep `components/liquid-glass/` byte-identical to the authorized kit. No new shader, rewritten engine or package upgrade for visual polish. Use documented props, `className`, sizes and `--glass-tint`.
+- Keep `components/liquid-glass/` byte-identical to the authorized kit. No new shader, rewritten engine or package upgrade for visual polish. Use documented props, `className`, sizes, `--glass-tint`, and the app's own CSS where a component card gives it.
 - Pick by behavior from the local kit, not by the word “dropdown.” A selected value uses `GlassSelect`; plain commands use `GlassDropdownMenu`. Use the verified direct module, props, theme and supplied interaction; borrow the API pattern, not demo copy, URLs, data or install commands.
-- Only `GlassButton`, `GlassActionButton`, `GlassTabs`, `GlassBadge`, `GlassSlideToConfirm`, `GlassCard`, `GlassButtonGroup` use the index; other components use their own files. Group items are plain controls, not nested glass buttons.
+- Only `GlassButton`, `GlassActionButton`, `GlassTabs`, `GlassBadge`, `GlassSlideToConfirm`, `GlassCard`, `GlassButtonGroup`, `GlassLens` use the index; other components use their own files. Group items are plain controls, not nested glass buttons.
 - Give async controls the actual operation's promise, not a completion timer. Preserve errors, cancellation and retries. Match control sizes within a row; keep useful spacing and touch targets without forcing labels to clip. Dropdowns/selectors also need visually balanced text, indicator and boundary spacing; use the [control geometry gate](references/decision-and-review.md#control-geometry) rather than trusting equal CSS padding.
 - Test the kit's supplied reduced-motion and renderer fallback behavior in the integrated page. Do not wrap it with competing animation or reimplement its fallback. If a required outcome fails, use documented customization or an authorized alternative; report unsupported behavior instead of certifying it.
 
@@ -84,6 +86,6 @@ Honor platform preference signals when supported, but web media-query support va
 
 ## 7. Review, repair and hand back
 
-Before calling each meaningful design pass done, run the [visual acceptance gate](references/decision-and-review.md#visual-acceptance-gate) on the exact revision, including changed states. A previous pass does not clear a new layout or copy change. Record **problem → impact → rule/goal → smallest fix → retest** at each material milestone. Retest the exact new state and adjacent round trip. For an authorized swarm, follow `swarm-engineering`: one owner per file, scoped handoffs, independent behavior review and a single integration queue. Peer opinions do not substitute for observable tests.
+Each component built or changed passes the Check lines of its card. Before calling each meaningful design pass done, run the [visual acceptance gate](references/decision-and-review.md#visual-acceptance-gate) on the exact revision, including changed states. A previous pass does not clear a new layout or copy change. Record **problem → impact → rule/goal → smallest fix → retest** at each material milestone. Retest the exact new state and adjacent round trip. For an authorized swarm, follow `swarm-engineering`: one owner per file, scoped handoffs, independent behavior review and a single integration queue. Peer opinions do not substitute for observable tests.
 
 Give the user concise findings, the exact concept or build tested, and any gaps. Keep copy plain; show final supplied wording edits before public shipping when required. A multi-concept handoff should ask what to keep, remove or combine, not declare one objectively best. Source links below support principles, while local timings, palettes and component conventions remain design choices.
